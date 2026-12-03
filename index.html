@@ -159,18 +159,15 @@ pre.code{margin:0 0 10px;padding:12px;border-radius:12px;background:rgba(0,0,0,.
 .foot{text-align:center;color:var(--muted);font-size:11px;padding:6px 0}
 
 /* ====== Widget Jadwal Dinas ====== */
-#jdWidget{--jd-p:#6ee7b7;--jd-s:#fcd34d;--jd-m:#93c5fd;--jd-l:#fca5a5;--jd-c:#d8b4fe}
 #jdWidget [hidden]{display:none!important}
 .jd-date{margin:-4px 0 12px}
 .jd-today{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .jd-slot{padding:11px 12px;border-radius:16px;background:var(--glass-strong);border:1px solid var(--stroke);min-width:0}
 .jd-slot small{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:6px}
 .jd-slot small i{width:8px;height:8px;border-radius:50%;flex:none}
+.jd-slot small span{margin-left:auto;font-size:9.5px;font-weight:600;opacity:.8;white-space:nowrap}
 .jd-slot b{display:block;font-size:13px;font-weight:800;line-height:1.4;word-break:break-word}
 .jd-slot.none b{color:var(--muted);font-weight:600}
-.jd-dotP{background:var(--jd-p);box-shadow:0 0 8px var(--jd-p)}
-.jd-dotS{background:var(--jd-s);box-shadow:0 0 8px var(--jd-s)}
-.jd-dotM{background:var(--jd-m);box-shadow:0 0 8px var(--jd-m)}
 .jd-off{font-size:12px;line-height:1.55;color:var(--muted);margin:10px 2px 0}
 .jd-off:empty{display:none}
 .jd-off b{color:var(--text);font-weight:700}
@@ -187,17 +184,14 @@ pre.code{margin:0 0 10px;padding:12px;border-radius:12px;background:rgba(0,0,0,.
 .jd-table th.we-sun,.jd-table th.we-sun small{color:#fca5a5}
 .jd-table .jd-n{position:sticky;left:0;z-index:2;min-width:120px;padding:7px 10px;text-align:left;white-space:nowrap;font-size:12px;font-weight:700;background:#07290b;border-right:1px solid var(--stroke)}
 .jd-table th.jd-n{z-index:3;background:#053b06;color:var(--muted);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
-.jd-P{background:rgba(110,231,183,.16);color:var(--jd-p)}
-.jd-S{background:rgba(252,211,77,.16);color:var(--jd-s)}
-.jd-M{background:rgba(147,197,253,.16);color:var(--jd-m)}
-.jd-L{background:rgba(252,165,165,.14);color:var(--jd-l)}
-.jd-C{background:rgba(216,180,254,.16);color:var(--jd-c)}
+.jd-table td.jd-combo{font-size:9.5px;letter-spacing:-.02em;padding-left:3px;padding-right:3px}
 .jd-table th.jd-now{background:linear-gradient(135deg,var(--jungle),var(--medium));color:#fff}
 .jd-table th.jd-now small{color:rgba(255,255,255,.8)}
 .jd-table td.jd-now{box-shadow:inset 2px 0 0 var(--jungle),inset -2px 0 0 var(--jungle)}
 .jd-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:11px;font-weight:600;color:var(--muted)}
 .jd-legend span{display:inline-flex;align-items:center;gap:6px}
 .jd-legend i{width:12px;height:12px;border-radius:4px;border:1px solid var(--stroke);display:inline-block}
+.jd-legend:empty{display:none}
 .jd-btns{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
 @media (max-width:420px){.jd-slot{padding:10px}.jd-slot b{font-size:12px}}
 
@@ -223,9 +217,7 @@ pre.code{margin:0 0 10px;padding:12px;border-radius:12px;background:rgba(0,0,0,.
 .slot-name{font-size:13px;font-weight:800;line-height:1.3;min-height:34px;word-break:break-word;padding:0 2px}
 .slot-name.on{color:var(--jungle)}
 .sdivider{height:1px;background:var(--stroke);margin:16px 0 14px}
-.pick-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
-.pick-head .hint{margin:0}
-.pick-head .hint b{color:var(--jungle)}
+.pick-head{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-bottom:14px}
 .sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:16px 12px}
 .stile{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0;text-align:center}
 .stile .ph{position:relative;width:100%;aspect-ratio:1;border-radius:20px;overflow:hidden;display:grid;place-items:center;
@@ -260,7 +252,7 @@ pre.code{margin:0 0 10px;padding:12px;border-radius:12px;background:rgba(0,0,0,.
   background-image:linear-gradient(rgba(255,255,255,.25) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.25) 1px,transparent 1px);background-size:33.3334% 33.3334%}
 .crop-empty{position:absolute;inset:0;display:grid;place-content:center;gap:6px;text-align:center;color:var(--muted);font-size:13px;font-weight:600;cursor:pointer;padding:20px}
 .crop-empty span{font-size:34px}
-.zoomrow{display:flex;align-items:center;gap:10px;width:min(100%,320px);margin:0 auto 6px;color:var(--muted);font-weight:800}
+.zoomrow{display:flex;align-items:center;gap:10px;width:min(100%,320px);margin:0 auto 14px;color:var(--muted);font-weight:800}
 .zoomrow input{flex:1;accent-color:#0dab76}
 .btn:disabled{opacity:.4;pointer-events:none}
 </style>
@@ -293,7 +285,6 @@ pre.code{margin:0 0 10px;padding:12px;border-radius:12px;background:rgba(0,0,0,.
       <select id="greetSel" hidden>
         <option>Pagi</option><option>Siang</option><option>Sore</option><option>Malam</option>
       </select>
-      <div class="hint" id="greetHint"></div>
     </div>
 
     <div class="field">
@@ -301,7 +292,6 @@ pre.code{margin:0 0 10px;padding:12px;border-radius:12px;background:rgba(0,0,0,.
         <div class="seg" id="dateSeg"><button data-m="auto" class="on">Otomatis</button><button data-m="manual">Manual</button></div>
       </div>
       <input type="date" id="dateIn" hidden>
-      <div class="hint" id="dateHint"></div>
     </div>
   </section>
 
@@ -317,13 +307,7 @@ pre.code{margin:0 0 10px;padding:12px;border-radius:12px;background:rgba(0,0,0,.
     <div class="jd-month"><b id="jdMonthTxt">JADWAL BULANAN</b><span id="jdUpd"></span></div>
     <div class="jd-scroll" id="jdScroll"><div id="jdTable"></div></div>
 
-    <div class="jd-legend">
-      <span><i class="jd-P"></i>P Pagi</span>
-      <span><i class="jd-S"></i>S Sore</span>
-      <span><i class="jd-M"></i>M Malam</span>
-      <span><i class="jd-L"></i>L Libur</span>
-      <span><i class="jd-C"></i>C Cuti</span>
-    </div>
+    <div class="jd-legend" id="jdLegend"></div>
 
     <div class="jd-btns">
       <a class="btn small primary" id="jdOpen" href="https://xxrs3d.github.io/laprad/jadwal.html" target="_blank" rel="noopener">↗ Buka Generator Jadwal</a>
@@ -354,7 +338,6 @@ pre.code{margin:0 0 10px;padding:12px;border-radius:12px;background:rgba(0,0,0,.
 
     <div class="sdivider"></div>
     <div class="pick-head">
-      <div class="hint" id="pickHint"></div>
       <button class="btn small" id="btnEdit" type="button">✎ Edit</button>
     </div>
     <div class="sgrid" id="staffGrid"></div>
@@ -376,7 +359,6 @@ pre.code{margin:0 0 10px;padding:12px;border-radius:12px;background:rgba(0,0,0,.
       <div class="total"><span>Total pasien</span><b id="totalTxt">nihil</b></div>
       <div id="cats"></div>
     </div>
-    <div class="hint">Jumlah tersimpan per petugas Serah dan tersinkron ke semua perangkat. Buka kategori, lalu tekan + atau − untuk mengisi. Setelah SALIN / KIRIM WA, jumlah otomatis dikosongkan dan bisa dipulihkan lewat tombol Pulihkan.</div>
   </section>
 
   <!-- Pratinjau -->
@@ -404,7 +386,6 @@ pre.code{margin:0 0 10px;padding:12px;border-radius:12px;background:rgba(0,0,0,.
     </div>
     <input type="file" id="fileIn" accept="image/*" hidden>
     <div class="zoomrow"><span>−</span><input type="range" id="zoom" min="1" max="4" step="0.01" value="1" aria-label="Zoom foto"><span>+</span></div>
-    <div class="hint" style="text-align:center;margin:0 0 12px">Geser foto untuk memposisikan · cubit atau geser slider untuk zoom · rasio 1:1</div>
     <div style="display:flex;gap:8px;justify-content:center;margin-bottom:16px">
       <button class="btn small" id="btnPick" type="button">🖼 Pilih foto</button>
       <button class="btn small danger" id="btnNoPhoto" type="button">Hapus foto</button>
@@ -763,8 +744,6 @@ function tick() {
   const n = new Date();
   $('#clk').textContent = `${pad(n.getHours())}:${pad(n.getMinutes())}:${pad(n.getSeconds())}`;
   $('#clkDate').textContent = fmtDate(n);
-  if (st.greetMode === 'auto') $('#greetHint').textContent = `Otomatis mengikuti jam: Selamat ${autoGreeting(n)}`;
-  if (st.dateMode === 'auto') $('#dateHint').textContent = `Otomatis: ${fmtDate(n)}`;
   renderPreview(false);
 }
 
@@ -777,7 +756,7 @@ $('#greetSeg').addEventListener('click', e => {
   st.greetMode = b.dataset.m; setSeg($('#greetSeg'), st.greetMode);
   const man = st.greetMode === 'manual';
   $('#greetSel').hidden = !man;
-  if (man) { $('#greetSel').value = st.greetManual; $('#greetHint').textContent = 'Pilih ucapan salam secara manual'; }
+  if (man) $('#greetSel').value = st.greetManual;
   tick(); renderPreview(true);
 });
 $('#greetSel').addEventListener('change', e => { st.greetManual = e.target.value; renderPreview(true); });
@@ -790,7 +769,6 @@ $('#dateSeg').addEventListener('click', e => {
   if (man) {
     if (!st.dateManual) st.dateManual = isoOf(new Date());
     $('#dateIn').value = st.dateManual;
-    $('#dateHint').textContent = 'Pilih tanggal secara manual';
   }
   tick(); renderPreview(true);
 });
@@ -950,9 +928,6 @@ function renderStaff() {
     nm.textContent = s ? s.name : 'Belum dipilih';
     nm.className = 'slot-name' + (s ? '' : ' none') + (on ? ' on' : '');
   });
-  $('#pickHint').innerHTML = st.edit
-    ? 'Ketuk petugas untuk <b>mengedit</b>'
-    : 'Ketuk petugas untuk <b>' + (st.active ? 'Terima' : 'Serah') + '</b>';
   $('#btnEdit').textContent = st.edit ? '✓ Selesai' : '✎ Edit';
   $('#staffCard').classList.toggle('editing', st.edit);
 
@@ -1300,7 +1275,9 @@ window.addEventListener('online', () => sync());
 <script>
 /* ====== Widget Jadwal Dinas ======
    Membaca data jadwal yang sama dengan halaman Generator Jadwal Dinas
-   (Google Apps Script yang sama + cache localStorage "jadwalDinasData"). */
+   (Google Apps Script yang sama + cache localStorage "jadwalDinasData").
+   Format data v2: daftar shift kustom (config.shifts), dinas ganda ("P+S")
+   dan beberapa jenis cuti (C, SK, I, DL, LK) ikut dibaca. */
 (() => {
 'use strict';
 
@@ -1312,14 +1289,76 @@ const CACHE_KEY = 'jadwalDinasData';
 const BLN = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
 const HARI = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
 const HARI_S = ['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
-const SLOTS = [['P','Pagi'],['S','Sore'],['M','Malam']];
+
+// Cadangan bila data lama belum membawa daftar shift (sistem 8 jam)
+const DEFAULT_SHIFTS = [
+  {code:'P', name:'Pagi',  start:'07:00', hours:8, color:'#dcfce7'},
+  {code:'S', name:'Sore',  start:'15:00', hours:8, color:'#fef3c7'},
+  {code:'M', name:'Malam', start:'23:00', hours:8, color:'#dbeafe'}
+];
+// Status non-dinas, sama dengan yang dipakai Generator Jadwal Dinas
+const OFF = [
+  ['L',  'Libur',        '#fee2e2'],
+  ['C',  'Cuti',         '#f3e8ff'],
+  ['SK', 'Sakit',        '#fecdd3'],
+  ['I',  'Izin',         '#cffafe'],
+  ['DL', 'Dinas Luar',   '#e0e7ff'],
+  ['LK', 'Libur Khusus', '#e2e8f0']
+];
 
 const $ = id => document.getElementById(id);
 const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const short = n => String(n).split(',')[0].trim();
+const parts = v => String(v || '').split('+').filter(Boolean);
 
 let data = null;
 let lastDayKey = '';
+
+/* Warna pastel generator (tema terang) diubah jadi nada yang cocok di tema gelap */
+function tone(hex) {
+  const m = /^#?([0-9a-f]{6})$/i.exec(String(hex || '').trim());
+  if (!m) return {bg:'rgba(255,255,255,.08)', fg:'var(--text)', dot:'#9ca3af'};
+  const n = parseInt(m[1], 16);
+  const r = (n >> 16 & 255) / 255, g = (n >> 8 & 255) / 255, b = (n & 255) / 255;
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn, l = (mx + mn) / 2;
+  let h = 0;
+  if (d) {
+    h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+    h = Math.round((h * 60 + 360) % 360);
+  }
+  let s = d ? d / (1 - Math.abs(2 * l - 1)) * 100 : 0;
+  s = Math.round(s < 20 ? s : Math.min(90, Math.max(45, s)));
+  return {bg:`hsla(${h},${s}%,62%,.17)`, fg:`hsl(${h},${s}%,74%)`, dot:`hsl(${h},${s}%,68%)`};
+}
+
+function getShifts() {
+  const cfg = data && data.config && Array.isArray(data.config.shifts) ? data.config.shifts : null;
+  const list = cfg && cfg.length ? cfg : DEFAULT_SHIFTS;
+  return list.filter(s => s && s.code).map(s => ({
+    code: String(s.code), name: String(s.name || s.code),
+    start: String(s.start || ''), hours: +s.hours || 0, color: s.color
+  }));
+}
+
+function colorOf(code, shifts) {
+  const s = shifts.find(x => x.code === code);
+  if (s) return s.color;
+  const o = OFF.find(x => x[0] === code);
+  return o ? o[2] : '';
+}
+
+function hh(min) {
+  const m = ((min % 1440) + 1440) % 1440;
+  const h = Math.floor(m / 60), mi = Math.round(m % 60);
+  return String(h).padStart(2, '0') + (mi ? '.' + String(mi).padStart(2, '0') : '');
+}
+function range(s) {
+  const m = /^(\d{1,2}):(\d{2})$/.exec(s.start);
+  if (!m || !s.hours) return '';
+  if (s.hours >= 24) return '24 jam';
+  const a = +m[1] * 60 + +m[2];
+  return hh(a) + '–' + hh(a + s.hours * 60);
+}
 
 function setStatus(kind, txt) {
   $('jdStatus').className = 'pill ' + kind;
@@ -1333,14 +1372,42 @@ function readCache() {
   } catch (e) { return null; }
 }
 
-function slotsHtml(map) {
-  return SLOTS.map(([code, label]) => {
-    const list = map && map[code] && map[code].length ? map[code] : null;
+function slotsHtml(shifts, map) {
+  return shifts.map(s => {
+    const list = map && map[s.code] && map[s.code].length ? map[s.code] : null;
+    const t = tone(s.color), r = range(s);
     return `<div class="jd-slot${list ? '' : ' none'}">
-      <small><i class="jd-dot${code}"></i>${label}</small>
+      <small><i style="background:${t.dot};box-shadow:0 0 8px ${t.dot}"></i>${esc(s.name)}${r ? `<span>${r}</span>` : ''}</small>
       <b>${list ? list.map(n => esc(short(n))).join(', ') : '—'}</b>
     </div>`;
   }).join('');
+}
+
+function cellStyle(v, shifts) {
+  const ts = parts(v).map(c => tone(colorOf(c, shifts)));
+  if (!ts.length) return '';
+  if (ts.length === 1) return `background:${ts[0].bg};color:${ts[0].fg}`;
+  const step = 100 / ts.length;
+  const stops = ts.map((t, i) => `${t.bg} ${i * step}% ${(i + 1) * step}%`).join(',');
+  return `background:linear-gradient(90deg,${stops});color:${ts[0].fg}`;
+}
+
+function legendHtml(shifts, rows) {
+  const used = new Set();
+  let combo = false;
+  rows.forEach(r => (r.shifts || []).forEach(v => {
+    const p = parts(v);
+    p.forEach(c => used.add(c));
+    if (p.length > 1) combo = true;
+  }));
+  const item = (code, label, color) => {
+    const t = tone(color);
+    return `<span><i style="background:${t.bg};border-color:${t.dot}"></i>${esc(code)} ${esc(label)}</span>`;
+  };
+  let h = shifts.map(s => item(s.code, s.name, s.color)).join('');
+  h += OFF.filter(o => o[0] === 'L' || used.has(o[0])).map(o => item(o[0], o[1], o[2])).join('');
+  if (combo) h += '<span><i style="background:linear-gradient(90deg,rgba(255,255,255,.3) 50%,rgba(255,255,255,.1) 50%)"></i>A+B Dinas ganda</span>';
+  return h;
 }
 
 function render() {
@@ -1348,12 +1415,16 @@ function render() {
   lastDayKey = now.getFullYear() + '-' + now.getMonth() + '-' + now.getDate();
   $('jdDate').textContent = `Hari ini · ${HARI[now.getDay()]}, ${now.getDate()} ${BLN[now.getMonth()]} ${now.getFullYear()}`;
 
+  const shifts = getShifts();
+  $('jdToday').style.gridTemplateColumns = `repeat(${Math.min(shifts.length, 3) || 1},1fr)`;
+
   if (!data) {
-    $('jdToday').innerHTML = slotsHtml(null);
+    $('jdToday').innerHTML = slotsHtml(shifts, null);
     $('jdOff').textContent = '';
     $('jdMonthTxt').textContent = 'JADWAL BULANAN';
     $('jdUpd').textContent = '';
-    $('jdTable').innerHTML = '<div class="empty">Belum ada jadwal tersimpan. Buat jadwal lebih dulu di halaman Generator Jadwal Dinas.</div>';
+    $('jdLegend').innerHTML = '';
+    $('jdTable').innerHTML = '<div class="empty">Belum ada jadwal tersimpan.</div>';
     return;
   }
 
@@ -1365,21 +1436,24 @@ function render() {
   const today = isCurrent ? now.getDate() : 0;
   const rows = data.rows || [];
 
-  // Petugas hari ini
+  // Petugas hari ini (dinas ganda "P+S" dihitung di kedua shift)
   if (isCurrent) {
-    const map = {P: [], S: [], M: [], L: [], C: []};
+    const map = {};
     rows.forEach(r => {
-      const s = r.shifts && r.shifts[today - 1];
-      if (map[s]) map[s].push(r.name);
+      const seen = new Set();
+      parts(r.shifts && r.shifts[today - 1]).forEach(c => {
+        if (seen.has(c)) return;
+        seen.add(c);
+        (map[c] = map[c] || []).push(r.name);
+      });
     });
-    $('jdToday').innerHTML = slotsHtml(map);
-    const off = [];
-    if (map.L.length) off.push('Libur: <b>' + map.L.map(n => esc(short(n))).join(', ') + '</b>');
-    if (map.C.length) off.push('Cuti: <b>' + map.C.map(n => esc(short(n))).join(', ') + '</b>');
+    $('jdToday').innerHTML = slotsHtml(shifts, map);
+    const off = OFF.filter(o => map[o[0]] && map[o[0]].length)
+      .map(o => `${o[1]}: <b>${map[o[0]].map(n => esc(short(n))).join(', ')}</b>`);
     $('jdOff').innerHTML = off.join(' · ');
   } else {
-    $('jdToday').innerHTML = slotsHtml(null);
-    $('jdOff').textContent = `Jadwal tersimpan untuk ${BLN[month]} ${year}, bukan bulan berjalan. Perbarui di halaman Generator Jadwal Dinas.`;
+    $('jdToday').innerHTML = slotsHtml(shifts, null);
+    $('jdOff').textContent = `Jadwal tersimpan untuk ${BLN[month]} ${year}, bukan bulan berjalan.`;
   }
 
   // Judul & waktu pembaruan
@@ -1401,12 +1475,14 @@ function render() {
     h += `<tr><td class="jd-n">${esc(short(r.name))}</td>`;
     for (let d = 1; d <= days; d++) {
       const s = r.shifts && r.shifts[d - 1];
-      h += `<td class="${s ? 'jd-' + esc(s) : ''}${d === today ? ' jd-now' : ''}">${s ? esc(s) : '–'}</td>`;
+      const cls = (parts(s).length > 1 ? 'jd-combo' : '') + (d === today ? ' jd-now' : '');
+      h += `<td class="${cls}"${s ? ` style="${cellStyle(s, shifts)}"` : ''}>${s ? esc(s) : '–'}</td>`;
     }
     h += '</tr>';
   });
   h += '</tbody></table>';
   $('jdTable').innerHTML = h;
+  $('jdLegend').innerHTML = legendHtml(shifts, rows);
 
   // Geser tabel agar kolom hari ini terlihat
   requestAnimationFrame(() => {
